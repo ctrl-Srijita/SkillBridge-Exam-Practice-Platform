@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<div class="card narrow"><h1>Profile</h1><p><small>Name</small><br>{{ g.user.name }}</p><p><small>Email</small><br>{{ g.user.email }}</p><p><small>Role</small><br>{{ g.user.role|title }}</p><p><small>Member since</small><br>{{ g.user.created.strftime('%d %B %Y') }}</p></div>{% endblock %}

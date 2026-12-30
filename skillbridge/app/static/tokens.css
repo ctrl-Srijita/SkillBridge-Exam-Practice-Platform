@@ -1,0 +1,5 @@
+:root{--ink:#20201E;--paper:#EAE7DE;--signal:#D5F05A;--copper:#B86F52;--graphite:#77766F;--chalk:#F7F5EF;
+--bg:var(--paper);--surface:var(--chalk);--text:var(--ink);--muted:#53524C;--line:#20201E2e;--mark:var(--signal);
+--display:'Sora',system-ui,sans-serif;--body:'DM Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;
+--t-hero:clamp(2.7rem,7.2vw,6.4rem);--t-title:clamp(1.9rem,4vw,3.4rem);--t-sub:clamp(1.2rem,2vw,1.6rem);--t-meta:.72rem;color-scheme:light}
+[data-theme=dark]{--bg:#20201E;--surface:#2A2A27;--text:#F7F5EF;--muted:#B9B7AD;--line:#F7F5EF26;color-scheme:dark}

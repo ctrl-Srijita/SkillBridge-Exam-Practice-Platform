@@ -1,0 +1,16 @@
+{% set icons={'Dashboard':'M3 11l9-8 9 8v10h-6v-6H9v6H3z','Mock tests':'M6 3h12v18H6zM9 8h6M9 12h6M9 16h3','Tasks':'M4 6l2 2 3-4M4 16l2 2 3-4M12 7h8M12 17h8','English':'M4 5c4-2 6 0 8 1 2-1 4-3 8-1v14c-4-2-6 0-8 1-2-1-4-3-8-1zM12 6v14'} %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkillBridge</title>
+<script nonce="{{ g.nonce }}">document.documentElement.dataset.theme=localStorage.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@300;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='tokens.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=4"></head>
+<body class="{{ 'app' if g.user and request.endpoint!='main.home' }}{{ ' focus' if request.endpoint=='exams.take' }}">
+<header><a class="logo" href="{{ url_for('main.home') }}"><span>S</span>SkillBridge</a><nav aria-label="Main">
+{% if g.user %}{% for label,end in [('Dashboard','main.dashboard'),('Mock tests','exams.index'),('Tasks','tasks.index'),('English','language.index')] %}
+<a href="{{ url_for(end) }}" class="{{ 'on' if request.endpoint and request.blueprint==end.split('.')[0] }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ icons[label] }}"/></svg>{{ label }}</a>{% endfor %}
+<a href="{{ url_for('auth.profile') }}" class="{{ 'on' if request.endpoint=='auth.profile' }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Profile</a>
+<form method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="ghost">Log out</button></form>
+{% else %}<a href="/#explore">Explore</a><a href="/#features">Features</a><a href="/#about">About</a><a href="/#faq">FAQ</a><a href="{{ url_for('auth.login') }}">Log in</a><a href="{{ url_for('auth.register') }}">Sign Up</a>{% endif %}
+<button class="ghost" id="theme" aria-label="Switch theme">Light / Dark</button></nav></header>
+<main>{% for m in get_flashed_messages() %}<p class="card" role="alert">{{ m }}</p>{% endfor %}{% block content %}{% endblock %}</main>
+<script src="{{ url_for('static', filename='app.js') }}?v=4"></script>{% block scripts %}{% endblock %}</body></html>
