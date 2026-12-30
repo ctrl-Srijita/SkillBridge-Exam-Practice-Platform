@@ -2,6 +2,7 @@ services:
   - type: web
     name: skillbridge
     runtime: python
+    plan: free 
     buildCommand: pip install -r requirements.txt
     startCommand: flask --app run init-db && gunicorn run:app
     envVars:
